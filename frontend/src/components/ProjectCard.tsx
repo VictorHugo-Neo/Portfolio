@@ -12,6 +12,7 @@ export const ProjectCard = ({ repo }: ProjectCardProps) => {
   const displayName = repo.displayName || meta?.displayName || repo.name;
   const category = repo.category || meta?.category || (liveUrl ? "Aplicação Web" : "Repositório de Código");
   const languageClass = languageColors[repo.language || 'default'] || languageColors.default;
+  const hasCode = !!repo.html_url;
   const targetUrl = liveUrl || repo.html_url;
 
   return (
@@ -35,16 +36,18 @@ export const ProjectCard = ({ repo }: ProjectCardProps) => {
             </div>
           </div>
 
-          <a
-            href={repo.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-            aria-label={`Ver código-fonte de ${displayName} no GitHub`}
-            title="Ver código no GitHub"
-          >
-            <Github size={18} />
-          </a>
+          {hasCode && (
+            <a
+              href={repo.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              aria-label={`Ver código-fonte de ${displayName} no GitHub`}
+              title="Ver código no GitHub"
+            >
+              <Github size={18} />
+            </a>
+          )}
         </div>
 
         <div className="space-y-0.5">
@@ -59,7 +62,7 @@ export const ProjectCard = ({ repo }: ProjectCardProps) => {
             </a>
           </h3>
           <p className="text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400">
-            repo: {repo.name}
+            {hasCode ? `repo: ${repo.name}` : 'código privado'}
           </p>
         </div>
 
@@ -83,7 +86,7 @@ export const ProjectCard = ({ repo }: ProjectCardProps) => {
             Acessar App
             <ExternalLink size={12} />
           </a>
-        ) : (
+        ) : hasCode && (
           <a
             href={repo.html_url}
             target="_blank"

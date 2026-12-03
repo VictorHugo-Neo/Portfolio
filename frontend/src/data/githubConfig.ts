@@ -8,77 +8,95 @@ export const languageColors: { [key: string]: string } = {
   CSS: "text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700",
   React: "text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700",
   FastAPI: "text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700",
+  Astro: "text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700",
   PostgreSQL: "text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700",
   default: "text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700"
 };
 
+// Projetos em destaque: somente os que estão publicados (com URL).
 export const LIVE_PROJECTS_URLS: { [key: string]: string } = {
-  "saeb_analytics": "https://saeb-analytics.vercel.app/",
-  "matdiscreta_pratica": "https://www.numlab.com.br/",
-  "prototype_pgo": "https://pgo.tearweb.com/"
+  "tearweb": "https://tearweb.com/",
+  "evam": "https://evam.tearweb.com/",
+  "htmlab": "https://htmlab.tearweb.com/",
+  "prototype_pgo": "https://pgo.tearweb.com/",
+  "pratiq": "https://www.numlab.com.br/",
+  "saeb_analytics": "https://saeb-analytics.vercel.app/"
 };
 
 export const FEATURED_REPOS = [
-  "SAEB_Analytics",
-  "MatDiscreta_Pratica",
+  "tearweb",
+  "EVAM",
+  "htmlab",
   "prototype_PGO",
-  "SOS_Capacete",
-  "CineData",
-  "CHAT-CALL"
+  "pratiq",
+  "SAEB_Analytics"
 ];
 
 export const PROJECT_METADATA: Record<string, { displayName: string; category: string }> = {
-  "saeb_analytics": { 
-    displayName: "SAEB Analytics", 
-    category: "Data Analytics & BI" 
+  "tearweb": {
+    displayName: "TearWeb",
+    category: "Site Institucional"
   },
-  "matdiscreta_pratica": { 
-    displayName: "NumLab (Matemática Discreta)", 
-    category: "Laboratório Interativo" 
+  "evam": {
+    displayName: "EVAM — Oficinas & Motoristas",
+    category: "Plataforma Full Stack"
   },
-  "prototype_pgo": { 
-    displayName: "PGO — Gestão de Orientação", 
-    category: "Full Stack & Gestão Acadêmica" 
+  "htmlab": {
+    displayName: "HTMLab",
+    category: "Plataforma Educacional"
   },
-  "sos_capacete": { 
-    displayName: "SOS Capacete (EPI)", 
-    category: "Visão Computacional & IA" 
+  "prototype_pgo": {
+    displayName: "PGO — Gestão de Orientação",
+    category: "Full Stack & Gestão Acadêmica"
   },
-  "cinedata": { 
-    displayName: "CineData", 
-    category: "Pipeline de Dados & EDA" 
+  "pratiq": {
+    displayName: "Pratiq",
+    category: "Produtividade"
   },
-  "chat-call": { 
-    displayName: "Chat-Call", 
-    category: "Comunicação em Tempo Real" 
+  "saeb_analytics": {
+    displayName: "SAEB Analytics",
+    category: "Data Analytics & BI"
   }
 };
 
+// Dados locais: usados quando a API do GitHub falha e para repositórios
+// privados ou que não estão no GitHub (html_url vazio = sem link de código).
 export const FALLBACK_REPOSITORIES: Repository[] = [
   {
     id: 1,
-    name: "SAEB_Analytics",
-    displayName: "SAEB Analytics",
-    category: "Data Analytics & BI",
-    description: "Plataforma analítica para exploração e visualização de indicadores educacionais do SAEB, com dashboards e análise de métricas de desempenho.",
-    html_url: "https://github.com/VictorHugo-Neo/SAEB_Analytics",
+    name: "tearweb",
+    displayName: "TearWeb",
+    category: "Site Institucional",
+    description: "Site da TearWeb, empresa de sites e sistemas sob medida para pequenos negócios, com projetos, serviços, preços e pedido de orçamento enviado por e-mail.",
+    html_url: "https://github.com/VictorHugo-Neo/tearweb",
     stargazers_count: 0,
-    topics: ["analytics", "python", "education", "dashboards"],
-    language: "Python"
+    topics: ["astro", "tailwindcss", "express", "typescript", "docker"],
+    language: "Astro"
   },
   {
     id: 2,
-    name: "MatDiscreta_Pratica",
-    displayName: "NumLab (Matemática Discreta)",
-    category: "Laboratório Interativo",
-    description: "Laboratório computacional interativo para ensino e experimentação de conceitos de Matemática Discreta e Teoria dos Grafos.",
-    html_url: "https://github.com/VictorHugo-Neo/MatDiscreta_Pratica",
+    name: "EVAM",
+    displayName: "EVAM — Oficinas & Motoristas",
+    category: "Plataforma Full Stack",
+    description: "Plataforma que conecta motoristas e oficinas mecânicas: orçamentos com aprovação pelo motorista, chat em tempo real, mapa de oficinas e garagem digital com alertas de manutenção.",
+    html_url: "",
     stargazers_count: 0,
-    topics: ["typescript", "react", "discrete-math", "education"],
+    topics: ["nodejs", "express", "prisma", "postgresql", "react", "socket-io"],
     language: "TypeScript"
   },
   {
     id: 3,
+    name: "htmlab",
+    displayName: "HTMLab",
+    category: "Plataforma Educacional",
+    description: "Plataforma onde alunos publicam os sites que fizeram em HTML, CSS e JavaScript, e qualquer pessoa abre e usa, com cada projeto isolado em origem separada por segurança.",
+    html_url: "https://github.com/VictorHugo-Neo/htmlab",
+    stargazers_count: 0,
+    topics: ["nodejs", "express", "sqlite", "docker", "education"],
+    language: "JavaScript"
+  },
+  {
+    id: 4,
     name: "prototype_PGO",
     displayName: "PGO — Gestão de Orientação",
     category: "Full Stack & Gestão Acadêmica",
@@ -86,39 +104,28 @@ export const FALLBACK_REPOSITORIES: Repository[] = [
     html_url: "https://github.com/VictorHugo-Neo/prototype_PGO",
     stargazers_count: 0,
     topics: ["python", "fastapi", "react", "typescript", "postgresql"],
-    language: "Python"
-  },
-  {
-    id: 4,
-    name: "SOS_Capacete",
-    displayName: "SOS Capacete (EPI)",
-    category: "Visão Computacional & IA",
-    description: "Sistema inteligente para detecção de conformidade e uso de capacete/EPI através de Visão Computacional para segurança em ambientes operacionais.",
-    html_url: "https://github.com/VictorHugo-Neo/SOS_Capacete",
-    stargazers_count: 0,
-    topics: ["computer-vision", "machine-learning", "python", "safety"],
-    language: "Python"
+    language: "TypeScript"
   },
   {
     id: 5,
-    name: "CineData",
-    displayName: "CineData",
-    category: "Pipeline de Dados & EDA",
-    description: "Pipeline analítico de extração e análise de dados sobre o mercado cinematográfico, explorando tendências de avaliações, gêneros e bilheteria.",
-    html_url: "https://github.com/VictorHugo-Neo/CineData",
+    name: "pratiq",
+    displayName: "Pratiq",
+    category: "Produtividade",
+    description: "Organizador de tarefas: priorize na Matriz de Eisenhower e acompanhe a execução em um quadro Kanban com arrastar e soltar. Os dados ficam salvos no navegador.",
+    html_url: "",
     stargazers_count: 0,
-    topics: ["data-analysis", "python", "pandas", "eda"],
-    language: "Python"
+    topics: ["react", "typescript", "tailwindcss", "kanban"],
+    language: "TypeScript"
   },
   {
     id: 6,
-    name: "CHAT-CALL",
-    displayName: "Chat-Call",
-    category: "Comunicação em Tempo Real",
-    description: "Aplicação para comunicação e atendimento em tempo real com mensagens instantâneas e fluxo ágil para suporte e contato.",
-    html_url: "https://github.com/VictorHugo-Neo/CHAT-CALL",
+    name: "SAEB_Analytics",
+    displayName: "SAEB Analytics",
+    category: "Data Analytics & BI",
+    description: "Análise de dados para investigar disparidades educacionais no Brasil com os microdados oficiais do SAEB/INEP, com visualização interativa dos indicadores.",
+    html_url: "https://github.com/VictorHugo-Neo/SAEB_Analytics",
     stargazers_count: 0,
-    topics: ["javascript", "realtime", "web"],
-    language: "JavaScript"
+    topics: ["react", "typescript", "data-analysis", "education"],
+    language: "TypeScript"
   }
 ];

@@ -21,26 +21,22 @@ export const useRepositories = () => {
     fetchGithubRepo()
       .then((data) => {
         if (!isMounted) return;
-        const cleanFeaturedList = FEATURED_REPOS.map((name) => name.trim().toLowerCase());
-        const featured = data.filter((repo) =>
-          cleanFeaturedList.includes(repo.name.toLowerCase().trim())
-        );
-
-        if (featured.length > 0) {
-          const enriched = featured.map((repo) => {
-            const fallback = FALLBACK_REPOSITORIES.find(
-              (f) => f.name.toLowerCase() === repo.name.toLowerCase()
-            );
-            const meta = PROJECT_METADATA[repo.name.toLowerCase().trim()];
-            return {
-              ...repo,
-              displayName: meta?.displayName || fallback?.displayName || repo.name,
-              category: meta?.category || fallback?.category,
-              description: repo.description || fallback?.description || "Repositório técnico no GitHub."
-            };
-          });
-          setRepos(enriched);
-        }
+        // A lista vem dos dados locais (inclui repositórios privados ou fora do
+        // GitHub); a API só completa estrelas e linguagem.
+        const enriched = FEATURED_REPOS.map((name) => {
+          const key = name.toLowerCase().trim();
+          const fallback = FALLBACK_REPOSITORIES.find((f) => f.name.toLowerCase() === key);
+          const remote = data.find((r) => r.name.toLowerCase() === key);
+          const meta = PROJECT_METADATA[key];
+          if (!remote) return fallback;
+          return {
+            ...remote,
+            displayName: meta?.displayName || fallback?.displayName || remote.name,
+            category: meta?.category || fallback?.category,
+            description: fallback?.description || remote.description || "Repositório técnico no GitHub."
+          };
+        }).filter((repo): repo is Repository => !!repo);
+        setRepos(enriched);
       })
       .catch((err) => {
         console.warn('API do GitHub indisponível ou rate-limit. Usando dados locais.', err);
@@ -57,7 +53,7 @@ export const useRepositories = () => {
   const counts = useMemo(() => {
     const live = repos.filter((r) => !!LIVE_PROJECTS_URLS[r.name.toLowerCase().trim()]).length;
     const research = repos.filter(
-      (r) => r.name.toLowerCase().includes('capacete') || r.name.toLowerCase().includes('saeb')
+      (r) => r.name.toLowerCase().includes('saeb')
     ).length;
     return { all: repos.length, live, research };
   }, [repos]);
@@ -68,7 +64,7 @@ export const useRepositories = () => {
     }
     if (filter === 'research') {
       return repos.filter(
-        (repo) => repo.name.toLowerCase().includes('capacete') || repo.name.toLowerCase().includes('saeb')
+        (repo) => repo.name.toLowerCase().includes('saeb')
       );
     }
     return repos;
