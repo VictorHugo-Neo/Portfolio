@@ -14,7 +14,8 @@ export const languageColors: { [key: string]: string } = {
 
 export const LIVE_PROJECTS_URLS: { [key: string]: string } = {
   "saeb_analytics": "https://saeb-analytics.vercel.app/",
-  "matdiscreta_pratica": "https://www.numlab.com.br/"
+  "matdiscreta_pratica": "https://www.numlab.com.br/",
+  "prototype_pgo": "https://pgo.tearweb.com/"
 };
 
 export const FEATURED_REPOS = [
@@ -36,8 +37,8 @@ export const PROJECT_METADATA: Record<string, { displayName: string; category: s
     category: "Laboratório Interativo" 
   },
   "prototype_pgo": { 
-    displayName: "PGO — Gestão de Obras", 
-    category: "Gestão Ágil & Back-End" 
+    displayName: "PGO — Gestão de Orientação", 
+    category: "Full Stack & Gestão Acadêmica" 
   },
   "sos_capacete": { 
     displayName: "SOS Capacete (EPI)", 
@@ -79,12 +80,12 @@ export const FALLBACK_REPOSITORIES: Repository[] = [
   {
     id: 3,
     name: "prototype_PGO",
-    displayName: "PGO — Gestão de Obras",
-    category: "Gestão Ágil & Back-End",
-    description: "Sistema para Planejamento e Gestão de Obras e Projetos, integrando controle ágil de entregas, etapas construtivas e monitoramento de prazos.",
+    displayName: "PGO — Gestão de Orientação",
+    category: "Full Stack & Gestão Acadêmica",
+    description: "Plataforma Full Stack para acompanhamento de TCCs entre orientadores e alunos, com Kanban de tarefas, anexos, comentários, agendamento de reuniões, relatórios em PDF e notificações por WhatsApp.",
     html_url: "https://github.com/VictorHugo-Neo/prototype_PGO",
     stargazers_count: 0,
-    topics: ["python", "fastapi", "project-management"],
+    topics: ["python", "fastapi", "react", "typescript", "postgresql"],
     language: "Python"
   },
   {
